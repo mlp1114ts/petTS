@@ -29,7 +29,7 @@ void pet_startAn(){
             extra_quit(true);
         extra_draw(8,
             extra_blit(
-                assets_start,
+                assets_start_,
                 i,
                 0,0
             );
@@ -46,12 +46,12 @@ void pet_startAn(){
             );
         );
     }
-    for(int i = 15;i < extra_assetsLen(assets_start);++i){
+    for(int i = 15;i < extra_assetsLen(assets_start_);++i){
         if (extra_getEvent(SDL_EVENT_QUIT,&e)) 
             extra_quit(true);
         extra_draw(8,
             extra_blit(
-                assets_start,
+                assets_start_,
                 i,
                 0,0
             );

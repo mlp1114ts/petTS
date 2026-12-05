@@ -48,6 +48,7 @@ def P(name,start,step):
         i += step
 
 def FA(name,start=1,step=1):
+    print(f'making {name} ...')
     try:
         suc,bt = cv2.imencode(
             '.png',
@@ -65,7 +66,9 @@ def FA(name,start=1,step=1):
         assert 0,e
     assert suc,f'error occurred: {name}'
     assert len(ppp),f'no files: {name}'
+    if name == 'start':name = 'start_'
     bt = bt.tobytes()
+    print(f'Compressing {name} ...')
     r = zopComp(name,bt)
     if DUMPSHEET:_dump(name,r)
     C.append(
@@ -103,6 +106,7 @@ def FA(name,start=1,step=1):
     LOADS.append(f'_assets_adaptResolution(assets_{name}_rect);')
 
 def single(n):
+    print(f'Compressing {n} ...')
     r = zopCompf(f'{PATH}/{n}.png')
     if DUMPSHEET:_dump(n,r)
     C.append(
@@ -143,6 +147,7 @@ def WriteIn(*,dumpSheet=False):
         os.makedirs(ZIPED_PATH,exist_ok=True)
     def _WriteIn(go):
         go()
+        print(f'Generating {DEC_PATH} ...')
         with open(DEC_PATH,'w',encoding='ascii') as f:
             f.write(
                 '/*\n'
@@ -213,6 +218,7 @@ SDL_Texture* _asset_load(SDL_Renderer* r,const unsigned char* data,size_t len){
                 'float assets_adtRslH(float n){return n * (SSIZE.h / _assets_sth);}\n\n'
                 '#pragma message("compile assets successfully.")'
             )
+            print('successfully make Assets!')
     return _WriteIn
 
 
