@@ -19,5 +19,5 @@
 
 # program and deps
 /SDL3.dll
-/libSDL3.so.0.4.2
+/libSDL3.so*
 /pet.exe
