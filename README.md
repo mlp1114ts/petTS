@@ -40,6 +40,8 @@ Press `B`, it will start a catching mini-game.
 
 * This Project licensed under the MIT license, please see LICENSE for details.
 
+* SDL3 licensed under a Zlib license: https://github.com/libsdl-org/SDL/blob/main/LICENSE.txt
+
 * In future versions, this project will use resources from the Station Pudding: https://mlp.puudding.top
 
 * The My Little Pony franchise is the property of Hasbro Inc.
