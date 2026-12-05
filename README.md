@@ -24,6 +24,19 @@ A super lightweight desktop pet that comes with some mini games.
 * If you statically compiled SDL3, then you can run:
 > ./build.bat
 
+## Linux
+
+* Build SDL3 from source:
+> cmake -S . -B build
+> make
+> make install
+
+* (If it says dependencies are missing, just follow its instructions. These dependencies aren't large.)
+
+* Run `python3 makeAssets.py`
+
+* Run `gcc -O3 -s C/main.c -o pet -lSDL3` and finish.
+
 ## Others
 
 This project is cross-platform, but it may not perform as well on other platforms compared to Windows.
