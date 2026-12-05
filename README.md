@@ -28,7 +28,9 @@ A super lightweight desktop pet that comes with some mini games.
 
 * Build SDL3 from source:
 > cmake -S . -B build
+
 > make
+
 > make install
 
 * (If it says dependencies are missing, just follow its instructions. These dependencies aren't large.)
