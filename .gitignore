@@ -1,17 +1,23 @@
-/0000.html
-/0001.html
-/0003.html
-/0004.html
+# svg2png tool
+/000?.html
+
+# intermediate product
 /assets_ziped
 /assets.h
-/pet.exe
 /bc.txt
-/decrcGen
+
+# source zipper
 /genbc.py
 /ints
-/libSDL3.so.0.4.2
+
+# feature futures
 /news
+
+# demos
+/test*
 /petTS
+
+# program and deps
 /SDL3.dll
-/test.c
-/test.py
+/libSDL3.so.0.4.2
+/pet.exe
