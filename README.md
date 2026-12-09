@@ -48,8 +48,11 @@ This project is cross-platform, but it may not perform as well on other platform
 Launch the program and see a cute pony!
 ![waiting](images/waiting.png)
 
-Press `B`, it will start a catching mini-game.
+Press `B`, it will start a catch-the-ball mini-game.
 ![balling](images/balling.png)
+
+Press `U`, it will start a popping-bubbles mini-game.
+![bubbleing](images/bubbling.jpg)
 
 # License
 
