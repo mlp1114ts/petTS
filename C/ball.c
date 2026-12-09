@@ -10,7 +10,10 @@ bool ball_input(float ballx,float bally){
         ) &&
         e.button.button == SDL_BUTTON_LEFT
     ){
-        SDL_FPoint o = {ballx,bally};
+        SDL_FPoint o = {
+            ballx + assets_ball_rect.w / 2,
+            bally + assets_ball_rect.h / 2
+        };
         SDL_FPoint p = {e.button.x,e.button.y};
         return extra_isPointInCircle(
             &p,
@@ -52,15 +55,13 @@ bool ball_playBall(){
                 )
             };
             path = 
-            extra_ballPath(&ballStart,&ballEnd,&ballMid);
+            extra_ballPath(2,&ballStart,&ballEnd,&ballMid);
             ASSERT(path,false,);
             if (path->len > 24)break;
             SDL_free(path);
         }
         SDL_FPoint* pathp = path->ele;
         static int bi = 0;
-        // TODO Consider reusing memory, only alloc at the start of this game and free at the end
-        // This requires moving the memory alloc code here and greatly modifying the function 'extra_ballPath'
         for(int i = 6;i < extra_assetsLen(assets_catchBall);++i){
 #           define _BALL_CATCHED_BALL do{\
                 extra_draw(BALL_FPS,\
@@ -104,12 +105,8 @@ bool ball_playBall(){
                     pathp->x,pathp->y
                 );
             );
-            if(
-                ball_input(
-                    pathp->x + assets_ball_rect.w / 2,
-                    pathp->y + assets_ball_rect.h / 2
-                )
-            ) goto playerCatched;
+            if(ball_input(pathp->x,pathp->y))
+                goto playerCatched;
         }
         SDL_free(path);
         return true;
@@ -130,6 +127,7 @@ bool ball_playBall(){
                     )
                 };
                 path = extra_ballPath(
+                    2,
                     &_last,
                     &ballStart,&_mid
                 );
