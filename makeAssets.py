@@ -1,12 +1,34 @@
 import os
+
 import numpy as np
 import cv2
 
-# This is the only solution
-# that's not slow and has a really high compression rate.
-# The final image size is smaller than
-# the images produced by Pillow or cv2.
-import zopflipng
+try:
+    # This is the only solution
+    # that's not slow and has a really high compression rate.
+    # The final image size is smaller than
+    # the images produced by Pillow or cv2.
+    import zopflipng   # type:ignore
+except ImportError:
+    def zopflipng():...
+    def png_optimize(bytedata,*_a,**_k):
+        img = cv2.imdecode(
+            np.frombuffer(
+                bytedata,
+                np.uint8
+            ),
+            cv2.IMREAD_UNCHANGED
+        )
+        if img is None:return bytedata,1
+        suc,bt = cv2.imencode(
+            '.png',
+            img,
+            [cv2.IMWRITE_PNG_COMPRESSION, 9]
+        )
+        if not suc:return bytedata,1
+        return bt.tobytes(),0
+    
+    zopflipng.png_optimize = png_optimize
 
 
 C = []
@@ -66,7 +88,7 @@ def FA(name,start=1,step=1):
         assert 0,e
     assert suc,f'error occurred: {name}'
     assert len(ppp),f'no files: {name}'
-    if name == 'start':name = 'start_'
+    if name == 'start':name = 'start_'   # fix the '_start' conflict on Linux.
     bt = bt.tobytes()
     print(f'Compressing {name} ...')
     r = zopComp(name,bt)
@@ -238,8 +260,7 @@ def go():
     FA('start')
     FA('startBall')
     FA('teleport')
-    # FA('bubble')
-    # FA('blowBubble')
-    # FA('runBubble')
-    # FA('startBubble')
+    FA('bubble')
+    FA('blowBubble')
+    FA('startBubble')
     single('sixStars')
