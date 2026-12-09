@@ -8,7 +8,9 @@
 #include "assets.h"
 #include "global.c"
 
-
+# ifndef min
+#   define min(a,b) (((a) < (b)) ? (a) : (b))
+# endif
 
 bool extra_getEvent(Uint32 type,SDL_Event *event){
     SDL_Event e;
