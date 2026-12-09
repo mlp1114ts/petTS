@@ -44,7 +44,7 @@ void extra_quit(bool freeTex){
     texture##_rect.x = px;\
     texture##_rect.y = py;\
     SDL_FRect d = {\
-        i*texture##_origwh.x,\
+        (i)*texture##_origwh.x,\
         0,\
         texture##_origwh.x,\
         texture##_origwh.y\
@@ -57,11 +57,27 @@ void extra_quit(bool freeTex){
     );\
 } while(0)
 
+#define extra_blit_resize(texture,i,px,py,sw,sh) do {\
+    SDL_FRect d = {\
+        i*texture##_origwh.x,\
+        0,\
+        texture##_origwh.x,\
+        texture##_origwh.y\
+    };\
+    SDL_FRect n = {px,py,sw,sh};\
+    SDL_RenderTexture(\
+        global_renderer,\
+        texture,\
+        &d,\
+        &n\
+    );\
+} while(0)
+
 #define extra_draw(fps,content) do {\
     SDL_RenderClear(global_renderer);\
     content;\
     SDL_RenderPresent(global_renderer);\
-    SDL_Delay(1000 / fps);\
+    SDL_Delay(1000 / (fps));\
 } while(0)
 
 #define extra_assetsLen(assets) (assets##_len)
@@ -80,7 +96,7 @@ void extra_quit(bool freeTex){
     (i = 0)\
 )
 
-typedef struct {
+typedef struct{
     size_t len,
            mem;
     SDL_FPoint ele[];
@@ -110,6 +126,7 @@ Extra_List* _extra_appendOut(
 }
 
 Extra_List* _extra_subdiv(
+    int subIdx,
     float t0,SDL_FPoint* p0,
     float t1,SDL_FPoint* p1,
     SDL_FPoint* start,
@@ -130,19 +147,20 @@ Extra_List* _extra_subdiv(
     float chord = sqrt(dx * dx + dy * dy);
     if (
         chord <= 
-        assets_adtRslW(0.05) + 
-        assets_adtRslH(0.05) / 2
+        assets_adtRslW(5 * powf(10,-subIdx)) + 
+        assets_adtRslH(5 * powf(10,-subIdx)) / 2
     ) return _extra_appendOut(out,p1);
     float ex = p.x - p0->x,ey = p.y - p0->y;
     if(fabs(dx * ey - dy * ex) / chord <=
-        assets_adtRslW(0.03) + 
-        assets_adtRslH(0.03) / 2
+        assets_adtRslW(3 * powf(10,-subIdx)) + 
+        assets_adtRslH(3 * powf(10,-subIdx)) / 2
     ) return _extra_appendOut(out,p1);
-    out = _extra_subdiv(t0,p0,t,&p,start,end,ct,out);
-    return _extra_subdiv(t,&p,t1,p1,start,end,ct,out);
+    out = _extra_subdiv(subIdx,t0,p0,t,&p,start,end,ct,out);
+    return _extra_subdiv(subIdx,t,&p,t1,p1,start,end,ct,out);
 }
 
 Extra_List* extra_ballPath(
+    int subIdx,
     SDL_FPoint* start,
     SDL_FPoint* end,
     SDL_FPoint* mid
@@ -160,6 +178,7 @@ Extra_List* extra_ballPath(
         (mid->y - (1-u)*(1-u)*start->y - u*u*end->y) / denom
     };
     return _extra_subdiv(
+        subIdx,
         0,start,
         1,end,
         start,
@@ -213,3 +232,5 @@ void extra_setRealTransp(HANDLE hwnd){
     );
 }
 #endif
+
+# define extra_d2r(d) ((d) * (3.1415926535897932 / 180))
