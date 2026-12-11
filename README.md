@@ -10,7 +10,7 @@ A super lightweight desktop pet that comes with some mini games.
 * Run the script `makeAssets.py` to generate `C/assets.h`.
 
 * if you get an `ImportError`, please run:
-> pip install numpy cv2 zopflipng
+> pip install numpy opencv-python zopflipng
 
 * Copy the `C Headers` to `./include` and copy the `libSDL3.dll.a` to `./lib`.
 
